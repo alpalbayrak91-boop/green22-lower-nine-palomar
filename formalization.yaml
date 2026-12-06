@@ -1,76 +1,65 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Green's Open Problem 22, variant lower_nine"
-  description: >-
-    Formal proof of a known, elementary result: if every r-colouring of {1,...,N}
-    (r > 0) has x, y >= 3 with x + y and xy of the same colour, then N >= 9.
-    The statement is copied verbatim from google-deepmind/formal-conjectures.
+  name: Green's Open Problem 22, variant lower_nine
+  description: 'Formal proof of a known, elementary result: if every r-colouring of
+    {1,...,N} (r > 0) has x, y >= 3 with x + y and xy of the same colour, then N >=
+    9. The statement is copied verbatim from google-deepmind/formal-conjectures.'
   authors:
-    - "Alp Albayrak"
-  license: "Apache-2.0"
+  - Alp Albayrak
+  license: Apache-2.0
   responsible_maintainers:
-    - "Alp Albayrak"
-
+  - Alp Albayrak
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05D10"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05D10
 sources:
-  - title: "FormalConjectures/GreensOpenProblems/22.lean in google-deepmind/formal-conjectures"
-    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af1/FormalConjectures/GreensOpenProblems/22.lean"
-    type: "formalization"
-    relationship: "other"
-    note: >-
-      The definition HasMonochromaticSumProduct and the statement of
-      Green22.green_22.variants.lower_nine are copied verbatim; the argument is
-      the one given in the docstring there (x, y >= 3 forces xy >= 9).
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
-
+- title: FormalConjectures/GreensOpenProblems/22.lean in google-deepmind/formal-conjectures
+  id: https://github.com/google-deepmind/formal-conjectures/blob/f606af1/FormalConjectures/GreensOpenProblems/22.lean
+  type: formalization
+  relationship: independently-proves
+  note: The definition HasMonochromaticSumProduct and the statement of Green22.green_22.variants.lower_nine
+    are copied verbatim; the argument is the one given in the docstring there (x,
+    y >= 3 forces xy >= 9).
+  license: Apache-2.0
+  author_endorsement: not-contacted
 related_formalizations: []
-
 status:
-  scope: "Proved: Green22.green_22.variants.lower_nine. Nothing else."
+  scope: 'Proved: Green22.green_22.variants.lower_nine. Nothing else.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
-
 automation:
   methods:
-    - method: "agent"
-      models: ["Claude (Anthropic)"]
-      framework: "Claude Code"
-      tool_setup: >-
-        An AI coding agent wrote the Lean source and checked it with the Lean
-        compiler and lake comparator. No human edited the Lean source.
-      cost:
-        wall_time: "under one hour"
-        spend_usd: "not tracked"
-        hardware: "one cloud virtual machine, used for compilation"
-      prompting_notes: "The statement was chosen as a smallest end-to-end pipeline test."
-  spend_usd: "not tracked"
-  notes: "Elementary; included as a pipeline test, not as a significant result."
-
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    framework: Claude Code
+    tool_setup: An AI coding agent wrote the Lean source and checked it with the Lean
+      compiler and lake comparator. No human edited the Lean source.
+    cost:
+      wall_time: under one hour
+      spend_usd: not tracked
+      hardware: one cloud virtual machine, used for compilation
+    prompting_notes: The statement was chosen as a smallest end-to-end pipeline test.
+  spend_usd: not tracked
+  notes: Elementary; included as a pipeline test, not as a significant result.
 fidelity:
-  divergences: "None: definition and statement verbatim from formal-conjectures."
-
+  divergences: 'None: definition and statement verbatim from formal-conjectures.'
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "none"
-  notes: >-
-    scripts/verify-comparator.sh accepts the solution (con-ron, nanoda and the
+  - none
+  notes: scripts/verify-comparator.sh accepts the solution (con-ron, nanoda and the
     Lean kernel); axioms propext, Classical.choice, Quot.sound only.
-
 alignment:
-  namespace: "Green22"
+  namespace: Green22
   statements:
-    - source: "Green's Open Problem 22, lower_nine variant, as stated in formal-conjectures"
-      lean: "Green22.green_22.variants.lower_nine"
-      module: "Solution"
-      status: "proved"
-      note: "Statement identical to the formal-conjectures declaration of the same name."
-
-acknowledgements: "Mathlib; google-deepmind/formal-conjectures for the statement."
+  - source: Green's Open Problem 22, lower_nine variant, as stated in formal-conjectures
+    lean: Green22.green_22.variants.lower_nine
+    module: Solution
+    status: proved
+    note: Statement identical to the formal-conjectures declaration of the same name.
+acknowledgements: Mathlib; google-deepmind/formal-conjectures for the statement.
